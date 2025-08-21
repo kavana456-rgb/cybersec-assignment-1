@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+</head>
+<body style="background-color: lightpink; font-family: Arial, sans-serif;">
+    <h1 style="text-align:center;">Please enter these details to login</h1>
+
+    <h2 style="text-align:center;">Enter username below</h2>
+    <div style="text-align:center;">
+        <input type="text" id="username" placeholder="Username">
+    </div>
+
+    <h3 style="text-align:center;">Enter your password below</h3>
+    <div style="text-align:center;">
+        <input type="password" id="password" placeholder="Password">
+    </div>
+
+    <div style="text-align:center; margin-top: 15px;">
+        <button onclick="login()">Sign In</button>
+    </div>
+
+    <p id="message" style="text-align:center; color:red; font-weight:bold;"></p>
+
+    <script>
+        function login() {
+            // Get values from input fields
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+
+            // Check if both fields are filled
+            if (username === "" || password === "") {
+                document.getElementById("message").textContent = "Please fill both fields!";
+                return;
+            }
+
+            // Check credentials (example: user=test, pass=1234)
+            if (username === "test" && password === "1234") {
+                document.getElementById("message").style.color = "green";
+                document.getElementById("message").textContent = "Login successful!";
+                // You can redirect to another page like this:
+                // window.location.href = "welcome.html";
+            } else {
+                document.getElementById("message").style.color = "red";
+                document.getElementById("message").textContent = "Invalid username or password!";
+            }
+        }
+    </script>
+</body>
+</html>
